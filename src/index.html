@@ -1,36 +1,65 @@
 <!doctype html>
 
-<html>
+<html lang="es">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
     <link rel="stylesheet" type="text/css" href="./assets/styles/main.scss" />
-    <!-- do not remove this line! -->
-    <title>UOC Boilerplate</title>
+    <title>Raiz Artesana | Inicio</title>
   </head>
   <body>
-    <div class="uoc-container">
-      <picture>
-        <source
-          srcset="./assets/images/logo.png?as=webp&width=350"
-          type="image/webp"
-        />
-        <img
-          src="./assets/images/logo.png?width=350"
-          alt="Universitat Oberta de Catalunya"
-          class="uoc-logo"
-        />
-      </picture>
-      <h1 class="uoc-title">Hello, UOC!</h1>
-      <p>
-        This is a starter template for the Advanced HTML and CSS Tools courses
-        from the Master's Program in Multimedia Applications and the Master's
-        Program in Web App and Website Development at the Universitat Oberta de
-        Catalunya.
-      </p>
-    </div>
+    <include src="./views/header.html"></include>
+    <main class="p-home" id="main-content">
+      <section class="o-section">
+        <div class="o-container">
+          <article class="p-home__poster">
+            <header class="p-home__hero">
+              <p class="p-home__kicker">Jornadas de artesania contemporanea</p>
+              <h1 class="p-home__title">Raiz Artesana</h1>
+              <p class="p-home__lead">
+                Tres dias para compartir tecnicas, territorio y materiales
+                sostenibles con maestras y maestros de oficio.
+              </p>
+              <dl class="p-home__meta" aria-label="Datos principales del evento">
+                <div class="p-home__meta-item">
+                  <dt>Fecha</dt>
+                  <dd>14-16 Noviembre 2026</dd>
+                </div>
+                <div class="p-home__meta-item">
+                  <dt>Lugar</dt>
+                  <dd>Mercado de Oficios · Barcelona</dd>
+                </div>
+              </dl>
+              <div class="p-home__actions">
+                <a class="btn btn-primary c-button" href="./contact.html">Inscribirme</a>
+                <a class="btn btn-outline-secondary" href="./speakers.html">Ver ponentes</a>
+              </div>
+            </header>
+
+            <section class="p-home__program" aria-labelledby="home-program-title">
+              <h2 id="home-program-title" class="p-home__program-title">
+                Programa destacado
+              </h2>
+              <ul class="p-home__program-list">
+                <li>
+                  <span class="p-home__program-time">10:00</span>
+                  Apertura y bienvenida institucional
+                </li>
+                <li>
+                  <span class="p-home__program-time">12:30</span>
+                  Demostracion de ceramica de fuego lento
+                </li>
+                <li>
+                  <span class="p-home__program-time">17:00</span>
+                  Mesa redonda sobre artesania y economia local
+                </li>
+              </ul>
+            </section>
+          </article>
+        </div>
+      </section>
+    </main>
     <include src="./views/footer.html"></include>
     <script type="module" src="./assets/scripts/main.js"></script>
-    <!-- do not remove this line! -->
   </body>
 </html>

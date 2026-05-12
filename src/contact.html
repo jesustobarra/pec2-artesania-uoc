@@ -1,0 +1,169 @@
+<!doctype html>
+
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="stylesheet" type="text/css" href="./assets/styles/main.scss" />
+    <title>Raiz Artesana | Contacto</title>
+  </head>
+  <body>
+    <include src="./views/header.html"></include>
+    <main class="p-contact" id="main-content">
+      <section class="o-section">
+        <div class="o-container">
+          <section class="p-contact__layout" aria-label="Inscripcion y preguntas">
+            <article class="p-contact__panel p-contact__panel--form">
+              <header class="p-contact__intro">
+                <p class="p-contact__kicker">
+                  <i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i>
+                  Formulario oficial
+                </p>
+                <h1>Contacto e inscripcion</h1>
+                <p>Reserva tu plaza para las jornadas Raiz Artesana 2026.</p>
+              </header>
+
+              <form class="c-form p-contact__form" aria-label="Formulario de inscripcion">
+                <div class="c-form__field">
+                  <label class="form-label" for="name">Nombre y apellidos</label>
+                  <input
+                    id="name"
+                    class="form-control"
+                    type="text"
+                    name="name"
+                    autocomplete="name"
+                    required
+                  />
+                </div>
+
+                <div class="c-form__field">
+                  <label class="form-label" for="email">Correo electronico</label>
+                  <input
+                    id="email"
+                    class="form-control"
+                    type="email"
+                    name="email"
+                    autocomplete="email"
+                    required
+                  />
+                </div>
+
+                <div class="c-form__field">
+                  <label class="form-label" for="track">Area de interes</label>
+                  <select id="track" class="form-select" name="track">
+                    <option value="ceramica">Ceramica</option>
+                    <option value="cesteria">Cesteria</option>
+                    <option value="textil">Textil natural</option>
+                    <option value="madera">Madera y talla</option>
+                  </select>
+                </div>
+
+                <div class="c-form__field">
+                  <label class="form-label" for="message">Mensaje</label>
+                  <textarea
+                    id="message"
+                    class="form-control"
+                    name="message"
+                    rows="4"
+                    placeholder="Cuentanos que te interesa de las jornadas"
+                  ></textarea>
+                </div>
+
+                <div class="form-check c-form__check">
+                  <input class="form-check-input" type="checkbox" value="yes" id="privacy" required />
+                  <label class="form-check-label" for="privacy">
+                    Acepto la politica de privacidad y comunicaciones del evento.
+                  </label>
+                </div>
+
+                <div class="p-contact__actions">
+                  <button class="btn btn-primary c-button" type="submit">
+                    <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                    Enviar solicitud
+                  </button>
+                  <a class="btn btn-outline-secondary" href="./speakers.html">
+                    <i class="fa-solid fa-users" aria-hidden="true"></i>
+                    Ver ponentes
+                  </a>
+                </div>
+              </form>
+            </article>
+
+            <aside class="p-contact__panel p-contact__panel--faq">
+              <h2 class="p-contact__faq-title">
+                <i class="fa-solid fa-circle-question" aria-hidden="true"></i>
+                Preguntas frecuentes
+              </h2>
+              <div class="accordion" id="contact-faq">
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button
+                      class="accordion-button"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#faq-one"
+                      aria-expanded="true"
+                      aria-controls="faq-one"
+                    >
+                      ¿La inscripcion tiene coste?
+                    </button>
+                  </h3>
+                  <div id="faq-one" class="accordion-collapse collapse show" data-bs-parent="#contact-faq">
+                    <div class="accordion-body">
+                      El acceso general es gratuito con registro previo. Algunos
+                      talleres practicos tienen plazas limitadas.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#faq-two"
+                      aria-expanded="false"
+                      aria-controls="faq-two"
+                    >
+                      ¿Puedo asistir solo un dia?
+                    </button>
+                  </h3>
+                  <div id="faq-two" class="accordion-collapse collapse" data-bs-parent="#contact-faq">
+                    <div class="accordion-body">
+                      Si. Puedes elegir una o varias jornadas durante el proceso
+                      de confirmacion.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#faq-three"
+                      aria-expanded="false"
+                      aria-controls="faq-three"
+                    >
+                      ¿Habra certificado de asistencia?
+                    </button>
+                  </h3>
+                  <div id="faq-three" class="accordion-collapse collapse" data-bs-parent="#contact-faq">
+                    <div class="accordion-body">
+                      Si, enviaremos certificado digital a quienes completen su
+                      asistencia registrada.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </aside>
+          </section>
+        </div>
+      </section>
+    </main>
+    <include src="./views/footer.html"></include>
+    <script type="module" src="./assets/scripts/main.js"></script>
+  </body>
+</html>

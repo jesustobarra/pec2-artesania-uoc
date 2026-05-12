@@ -1,0 +1,14 @@
+@use "variables" as vars;
+
+$primary: vars.$color-primary;
+$secondary: vars.$color-secondary;
+$body-bg: vars.$color-bg;
+$body-color: vars.$color-text;
+$font-family-sans-serif: vars.$font-family-sans;
+$border-radius: vars.$radius-md;
+$btn-border-radius: vars.$radius-md;
+$card-border-radius: vars.$radius-lg;
+
+@layer bootstrap {
+  @import "bootstrap/scss/bootstrap";
+}

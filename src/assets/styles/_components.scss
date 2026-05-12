@@ -1,0 +1,87 @@
+@use "variables";
+
+@layer components {
+  .c-header {
+    background: variables.$color-surface;
+    border-bottom: 1px solid color-mix(in srgb, variables.$color-primary 20%, transparent);
+
+    &__brand {
+      font-weight: 700;
+    }
+  }
+
+  .c-footer {
+    padding-block: variables.$space-5;
+    color: variables.$color-muted;
+    text-align: center;
+  }
+
+  .c-button {
+    align-items: center;
+    border: 0;
+    border-radius: variables.$radius-md;
+    background-color: variables.$color-primary;
+    color: #fff;
+    display: inline-flex;
+    font-weight: 600;
+    justify-content: center;
+    padding: variables.$space-3 variables.$space-5;
+    text-align: center;
+    text-decoration: none;
+
+    &--secondary {
+      background-color: variables.$color-secondary;
+    }
+  }
+
+  .c-card {
+    border: 1px solid rgb(61 44 35 / 10%);
+    border-radius: variables.$radius-lg;
+    background-color: variables.$color-surface;
+    box-shadow: 0 12px 24px rgb(61 44 35 / 8%);
+    overflow: clip;
+
+    &__media {
+      aspect-ratio: 16 / 10;
+      block-size: auto;
+      inline-size: 100%;
+      object-fit: cover;
+    }
+
+    &__body {
+      padding: variables.$space-5;
+    }
+  }
+
+  .c-form {
+    display: grid;
+    gap: variables.$space-4;
+
+    &__field {
+      display: grid;
+      gap: variables.$space-2;
+    }
+
+    &__check {
+      align-items: center;
+      display: flex;
+      font-size: 0.95rem;
+      gap: variables.$space-2;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .form-control,
+    .form-select {
+      border-color: color-mix(in srgb, variables.$color-secondary 35%, #fff);
+      border-radius: variables.$radius-sm;
+      padding: clamp(0.6rem, 0.45rem + 0.6cqw, 0.9rem);
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+      border-color: variables.$color-primary;
+      box-shadow: 0 0 0 0.22rem oklch(68% 0.12 42deg / 30%);
+    }
+  }
+}

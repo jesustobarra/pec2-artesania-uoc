@@ -1,0 +1,394 @@
+@use "variables";
+@use "functions";
+
+@layer pages {
+  .p-home {
+    background:
+      radial-gradient(circle at top right, rgb(255 255 255 / 40%), transparent 50%),
+      linear-gradient(160deg, #f3e5d2 0%, #ead8c0 100%);
+
+    &__poster {
+      container-type: inline-size;
+      border: 1px solid rgb(61 44 35 / 15%);
+      border-radius: variables.$radius-lg;
+      background-color: variables.$color-surface;
+      box-shadow: 0 12px 28px rgb(61 44 35 / 12%);
+      padding: variables.$space-5;
+    }
+
+    &__kicker {
+      color: variables.$color-secondary;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: variables.$space-3;
+      text-transform: uppercase;
+    }
+
+    &__title {
+      font-size: functions.fluid-size(2rem, 4rem);
+      margin-bottom: variables.$space-4;
+      text-transform: uppercase;
+    }
+
+    &__lead {
+      margin-bottom: variables.$space-5;
+    }
+
+    &__meta {
+      border-left: 4px solid variables.$color-accent;
+      display: grid;
+      gap: variables.$space-3;
+      margin-bottom: variables.$space-5;
+      padding-left: variables.$space-4;
+    }
+
+    &__meta-item {
+      dt {
+        color: variables.$color-muted;
+        font-size: 0.82rem;
+        text-transform: uppercase;
+      }
+    }
+
+    &__actions {
+      display: flex;
+    }
+
+    &__actions .btn {
+      align-items: center;
+      display: inline-flex;
+    }
+
+    &__program {
+      border-radius: variables.$radius-md;
+      margin-top: variables.$space-5;
+      padding: variables.$space-4;
+      background-color: color-mix(in srgb, variables.$color-accent 20%, #fff);
+    }
+
+    &__program-title {
+      font-size: 1.2rem;
+      margin-bottom: variables.$space-3;
+    }
+
+    &__program-list {
+      display: grid;
+      gap: variables.$space-2;
+      list-style: none;
+      padding: 0;
+
+      li {
+        border-bottom: 1px dashed rgb(61 44 35 / 20%);
+        padding-bottom: variables.$space-2;
+      }
+    }
+
+    &__program-time {
+      font-weight: 700;
+      margin-right: variables.$space-2;
+      min-width: 4ch;
+    }
+  }
+
+  @supports (display: grid) {
+    .p-home {
+      &__poster {
+        display: grid;
+        gap: variables.$space-5;
+        grid-template-columns: 1fr;
+      }
+    }
+  }
+
+  @container (min-width: 42rem) {
+    .p-home {
+      &__actions {
+        gap: variables.$space-4;
+      }
+    }
+
+    @supports (display: grid) {
+      .p-home {
+        &__poster {
+          align-items: start;
+          grid-template-columns: 1.25fr 0.85fr;
+        }
+
+        &__program {
+          margin-top: 0;
+        }
+      }
+    }
+  }
+
+  @media (min-width: variables.$bp-md) {
+    .p-home {
+      &__poster {
+        padding: variables.$space-6;
+      }
+    }
+  }
+
+  .p-speakers {
+    background:
+      linear-gradient(180deg, rgb(255 255 255 / 40%), transparent 30%),
+      linear-gradient(180deg, #efe3d3 0%, #f4eadc 100%);
+
+    &__intro {
+      margin-bottom: variables.$space-5;
+    }
+
+    &__grid {
+      container-type: inline-size;
+      display: flex;
+      flex-direction: column;
+      gap: variables.$space-4;
+    }
+
+    &__item {
+      flex: 1 1 100%;
+    }
+
+    &__name {
+      font-size: 1.35rem;
+      margin-bottom: variables.$space-2;
+    }
+
+    &__trade {
+      color: variables.$color-secondary;
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: variables.$space-3;
+      text-transform: uppercase;
+    }
+
+    &__excerpt {
+      margin-bottom: variables.$space-4;
+    }
+  }
+
+  @container (min-width: 42rem) {
+    .p-speakers {
+      &__grid {
+        flex-flow: row wrap;
+        gap: variables.$space-5;
+      }
+
+      &__item {
+        flex: 1 1 calc(50% - #{variables.$space-5});
+      }
+    }
+  }
+
+  @media (min-width: variables.$bp-lg) {
+    .p-speakers {
+      &__item {
+        flex-basis: calc(25% - #{variables.$space-5});
+        min-inline-size: 15rem;
+      }
+    }
+  }
+
+  .p-article {
+    background:
+      linear-gradient(180deg, rgb(255 255 255 / 45%), transparent 30%),
+      linear-gradient(180deg, #f4eadc 0%, #efe3d3 100%);
+
+    &__content {
+      container-type: inline-size;
+      border: 1px solid rgb(61 44 35 / 10%);
+      border-radius: variables.$radius-lg;
+      background-color: variables.$color-surface;
+      box-shadow: 0 14px 32px rgb(61 44 35 / 10%);
+      margin-inline: auto;
+      max-inline-size: 70ch;
+      padding: variables.$space-5;
+    }
+
+    &__header {
+      margin-bottom: variables.$space-5;
+    }
+
+    &__kicker {
+      color: variables.$color-secondary;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: variables.$space-2;
+      text-transform: uppercase;
+    }
+
+    &__lead {
+      color: variables.$color-muted;
+      font-size: 1.05rem;
+    }
+
+    &__section :is(h2, h3) {
+      margin-top: variables.$space-5;
+      margin-bottom: variables.$space-3;
+    }
+
+    &__section :where(p, li, figcaption) {
+      line-height: 1.7;
+    }
+
+    &__figure {
+      margin: variables.$space-5 0;
+
+      img {
+        border-radius: variables.$radius-md;
+        inline-size: 100%;
+      }
+
+      &:has(figcaption) {
+        border-left: 3px solid variables.$color-accent;
+        padding-left: variables.$space-3;
+      }
+
+      figcaption {
+        color: variables.$color-muted;
+        font-size: 0.9rem;
+        margin-top: variables.$space-2;
+      }
+    }
+
+    &__quote {
+      border-left: 4px solid variables.$color-primary;
+      margin: variables.$space-5 0;
+      padding: variables.$space-3 variables.$space-4;
+      background-color: color-mix(in srgb, variables.$color-primary 10%, #fff);
+
+      p {
+        font-style: italic;
+        margin-bottom: variables.$space-2;
+      }
+
+      cite {
+        color: variables.$color-muted;
+        font-size: 0.88rem;
+        font-style: normal;
+        font-weight: 600;
+      }
+    }
+
+    &__list {
+      margin: variables.$space-4 0;
+      padding-left: 1.2rem;
+
+      li {
+        margin-bottom: variables.$space-2;
+      }
+    }
+  }
+
+  @container (min-width: 45rem) {
+    .p-article {
+      &__content {
+        padding: variables.$space-6;
+      }
+
+      &__figure {
+        margin-inline: calc(variables.$space-4 * -1);
+
+        img {
+          border-radius: 0;
+        }
+      }
+    }
+  }
+
+  @media (min-width: variables.$bp-lg) {
+    .p-article {
+      &__content {
+        max-inline-size: 95ch;
+      }
+    }
+  }
+
+  .p-contact {
+    min-block-size: 100svh;
+    min-block-size: 100dvh;
+    background:
+      linear-gradient(180deg, rgb(255 255 255 / 38%), transparent 28%),
+      linear-gradient(140deg, #f0e3d2 0%, #efe7da 45%, #e8ddcb 100%);
+
+    &__layout {
+      container-type: inline-size;
+      display: grid;
+      gap: variables.$space-5;
+    }
+
+    &__panel {
+      border: 1px solid color-mix(in srgb, variables.$color-primary 14%, #fff);
+      border-radius: variables.$radius-lg;
+      background: color-mix(in srgb, oklch(95% 0.02 92deg) 78%, #fff);
+      box-shadow: 0 14px 34px rgb(61 44 35 / 10%);
+      padding: clamp(1rem, 0.7rem + 1.2cqw, 2rem);
+    }
+
+    &__kicker {
+      align-items: center;
+      color: variables.$color-secondary;
+      display: inline-flex;
+      font-size: 0.82rem;
+      font-weight: 700;
+      gap: 0.45rem;
+      letter-spacing: 0.08em;
+      margin-bottom: variables.$space-2;
+      text-transform: uppercase;
+    }
+
+    &__intro {
+      margin-bottom: variables.$space-4;
+    }
+
+    &__form {
+      container-type: inline-size;
+    }
+
+    &__actions {
+      display: flex;
+      flex-direction: column;
+      gap: variables.$space-3;
+    }
+
+    &__actions .btn {
+      width: fit-content;
+    }
+
+    &__actions i,
+    &__faq-title i {
+      margin-right: 0.4rem;
+    }
+
+    &__faq-title {
+      font-size: clamp(1.2rem, 1rem + 1.1cqw, 1.8rem);
+      margin-bottom: variables.$space-4;
+    }
+
+    .accordion-button:not(.collapsed) {
+      background-color: color-mix(in srgb, variables.$color-accent 24%, #fff);
+      color: variables.$color-text;
+    }
+
+    .accordion-body {
+      background-color: color-mix(in srgb, variables.$color-accent 24%, #fff);
+    }
+  }
+
+  @container (min-width: 34rem) {
+    .p-contact {
+      &__actions {
+        flex-flow: row wrap;
+      }
+    }
+  }
+
+  @container (min-width: 58rem) {
+    .p-contact {
+      &__layout {
+        align-items: start;
+        grid-template-columns: 1.2fr 0.8fr;
+      }
+    }
+  }
+}
